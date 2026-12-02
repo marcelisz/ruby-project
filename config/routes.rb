@@ -60,6 +60,9 @@ Rails.application.routes.draw do
       get "inventory/aggregates",
           to: "inventory_aggregates#show",
           as: :current_inventory_aggregates
+      post "inventory/items",
+           to: "inventory_items#create",
+           as: :current_inventory_items
       get "inventories/:inventory_id/aggregates",
           to: "inventory_aggregates#show",
           as: :inventory_aggregates

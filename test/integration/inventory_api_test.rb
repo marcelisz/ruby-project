@@ -134,6 +134,88 @@ class InventoryApiTest < ActionDispatch::IntegrationTest
     assert_equal @inventory.id, JSON.parse(response.body).dig("inventory", "id")
   end
 
+  test "valid token creates an item in its inventory" do
+    token = generate_token(@inventory)
+
+    assert_difference -> { @inventory.items.count }, 1 do
+      post api_v1_current_inventory_items_path,
+           params: {
+             item: {
+               custom_id: "",
+               field_values: {
+                 @model.id.to_s => "ThinkPad X1",
+                 @price.id.to_s => "1234.50"
+               }
+             }
+           },
+           headers: { "Authorization" => "Bearer #{token}" },
+           as: :json
+    end
+
+    assert_response :created
+    payload = JSON.parse(response.body)["item"]
+    item = @inventory.items.find(payload["id"])
+
+    assert_equal "0002", item.custom_id
+    assert_equal "ThinkPad X1", item.value_for(@model)
+    assert_equal "1234.5", item.value_for(@price)
+    assert_nil item.created_by
+    assert_equal item.custom_id, payload["custom_id"]
+    assert_equal "0002", payload["custom_id"]
+  end
+
+  test "item creation returns validation errors" do
+    @price.update!(min_value: 0, max_value: 100)
+    token = generate_token(@inventory)
+
+    assert_no_difference -> { @inventory.items.count } do
+      post api_v1_current_inventory_items_path,
+           params: {
+             item: {
+               custom_id: "",
+               field_values: { @price.id.to_s => "5000" }
+             }
+           },
+           headers: { "Authorization" => "Bearer #{token}" },
+           as: :json
+    end
+
+    assert_response :unprocessable_content
+    payload = JSON.parse(response.body)
+    assert_equal "validation_failed", payload["error"]
+    assert payload["errors"].any? { |message| message.include?("above") }
+    assert payload["field_errors"].key?("field_values")
+  end
+
+  test "item creation requires a valid token" do
+    assert_no_difference -> { @inventory.items.count } do
+      post api_v1_current_inventory_items_path,
+           params: { item: { custom_id: "", field_values: {} } },
+           as: :json
+    end
+
+    assert_response :unauthorized
+    assert_equal "unauthorized", JSON.parse(response.body)["error"]
+  end
+
+  test "X-API-Token can create items" do
+    token = generate_token(@inventory)
+
+    post api_v1_current_inventory_items_path,
+         params: {
+           item: {
+             custom_id: "",
+             field_values: { @model.id.to_s => "Header item" }
+           }
+         },
+         headers: { "X-API-Token" => token },
+         as: :json
+
+    assert_response :created
+    item = @inventory.items.find(JSON.parse(response.body).dig("item", "id"))
+    assert_equal @inventory.id, item.inventory_id
+  end
+
   test "regenerating a token invalidates the previous token" do
     first_token = generate_token(@inventory)
 
