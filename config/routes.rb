@@ -57,6 +57,9 @@ Rails.application.routes.draw do
 
   namespace :api do
     namespace :v1 do
+      get "inventory/aggregates",
+          to: "inventory_aggregates#show",
+          as: :current_inventory_aggregates
       get "inventories/:inventory_id/aggregates",
           to: "inventory_aggregates#show",
           as: :inventory_aggregates

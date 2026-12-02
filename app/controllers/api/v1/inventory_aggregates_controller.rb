@@ -2,7 +2,8 @@ module Api
   module V1
     class InventoryAggregatesController < BaseController
       def show
-        return render_not_found unless @inventory.id.to_s == params[:inventory_id].to_s
+        return render_not_found if params[:inventory_id].present? &&
+                                   @inventory.id.to_s != params[:inventory_id].to_s
 
         response.headers["Cache-Control"] = "no-store"
         render json: InventoryAggregates.new(@inventory).as_json
