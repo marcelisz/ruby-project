@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_04_140000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_120000) do
   create_table "categories", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
@@ -40,6 +40,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_04_140000) do
     t.integer "lock_version", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "api_token_digest", limit: 64
+    t.datetime "api_token_generated_at"
+    t.index ["api_token_digest"], name: "index_inventories_on_api_token_digest", unique: true
     t.index ["category_id"], name: "index_inventories_on_category_id"
     t.index ["created_at"], name: "index_inventories_on_created_at"
     t.index ["creator_id"], name: "index_inventories_on_creator_id"

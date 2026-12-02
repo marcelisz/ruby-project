@@ -51,6 +51,7 @@ class InventoriesController < ApplicationController
   end
 
   def edit
+    @generated_api_token = session.delete(:generated_api_token)
     load_categories
   end
 

@@ -102,6 +102,16 @@ en:
     delete_hint: "This permanently deletes the inventory, its items and its chat."
     delete: "Delete inventory"
     delete_confirm: "Delete this inventory and all of its items?"
+    api_title: "API access"
+    api_hint: "Use an API token to read aggregated statistics for this inventory. The token only grants access to this inventory."
+    api_generate: "Generate API token"
+    api_regenerate: "Regenerate API token"
+    api_confirm: "Generate a new API token? The previous token will stop working."
+    api_one_time: "Copy this token now. It cannot be shown again."
+    api_token: "API token"
+    api_endpoint: "Endpoint"
+    api_usage: "Send the token in the Authorization header:"
+    api_generated_at: "Last generated: %{time}"
   export:
     title: "Export inventory"
     intro: "Download all inventory items and their custom field values as a spreadsheet or CSV file."
@@ -298,6 +308,7 @@ en:
     liked: "Item liked."
     already_liked: "You already liked this item."
     conflict: "The record was changed by someone else. Reload the page and try again."
+    api_token_generated: "API token generated."
   devise:
     failure:
       unauthenticated: "Please log in to continue."

@@ -37,6 +37,7 @@ Rails.application.routes.draw do
     end
 
     member do
+      post :api_token, to: "api_tokens#create"
       get :stats
       get :export
       get "export/csv", to: "inventories#export_csv", as: :export_csv
@@ -51,6 +52,14 @@ Rails.application.routes.draw do
       get :chat, to: "messages#index", as: :chat
       post :chat, to: "messages#create"
       get "chat/feed", to: "messages#feed", as: :chat_feed
+    end
+  end
+
+  namespace :api do
+    namespace :v1 do
+      get "inventories/:inventory_id/aggregates",
+          to: "inventory_aggregates#show",
+          as: :inventory_aggregates
     end
   end
 

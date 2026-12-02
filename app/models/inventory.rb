@@ -1,4 +1,8 @@
+require "digest"
+
 class Inventory < ApplicationRecord
+  API_TOKEN_BYTES = 32
+
   include Searchable
 
   acts_as_taggable_on :tags
@@ -30,6 +34,23 @@ class Inventory < ApplicationRecord
 
   def next_custom_sequence
     items.maximum(:custom_sequence).to_i + 1
+  end
+
+  def regenerate_api_token!
+    token = SecureRandom.urlsafe_base64(API_TOKEN_BYTES)
+    update_columns(
+      api_token_digest: self.class.digest_api_token(token),
+      api_token_generated_at: Time.current
+    )
+    token
+  end
+
+  def api_token?
+    api_token_digest.present?
+  end
+
+  def self.digest_api_token(token)
+    Digest::SHA256.hexdigest(token.to_s)
   end
 
   def custom_id_formatter

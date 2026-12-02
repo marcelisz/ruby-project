@@ -102,12 +102,23 @@ pl:
     saved: Zapisano
     error: "Nie udało się zapisać zmian."
     conflict: "Ten inwentarz został zmodyfikowany przez inną osobę. Odśwież stronę przed ponownym zapisem."
+    api_token_generated: "Wygenerowano token API."
   settings:
     title: "Ustawienia inwentarza"
     delete_title: "Usuń inwentarz"
     delete_hint: "Spowoduje to trwałe usunięcie inwentarza, zawartych w nim przedmiotów i czatu."
     delete: "Usuń inwentarz"
     delete_confirm: "Usunąć ten inwentarz wraz ze wszystkimi zawartymi w nim przedmiotami?"
+    api_title: "Dostęp API"
+    api_hint: "Użyj tokenu API, aby odczytać zagregowane statystyki tego inwentarza. Token daje dostęp wyłącznie do tego inwentarza."
+    api_generate: "Wygeneruj token API"
+    api_regenerate: "Wygeneruj nowy token API"
+    api_confirm: "Wygenerować nowy token API? Poprzedni token przestanie działać."
+    api_one_time: "Skopiuj token teraz. Nie będzie można go ponownie wyświetlić."
+    api_token: "Token API"
+    api_endpoint: "Punkt końcowy"
+    api_usage: "Wyślij token w nagłówku Authorization:"
+    api_generated_at: "Ostatnio wygenerowano: %{time}"
   export:
     title: "Eksportuj inwentarz"
     intro: "Wyeksportuj zawartość inwentarza wraz z wartościami pól przedmiotów do arkusza kalkulacyjnego lub pliku CSV."
