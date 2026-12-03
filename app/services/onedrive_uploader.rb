@@ -9,18 +9,21 @@ class OnedriveUploader
   class UploadError < Error; end
 
   REQUIRED_ENV = %w[
-    ONEDRIVE_TENANT_ID
     ONEDRIVE_CLIENT_ID
     ONEDRIVE_CLIENT_SECRET
-    ONEDRIVE_DRIVE_ID
+    ONEDRIVE_REFRESH_TOKEN
   ].freeze
+
+  DEFAULT_TENANT = "consumers"
+  DEFAULT_FOLDER = "SupportTickets"
+  SCOPE = "Files.ReadWrite offline_access"
 
   def self.configured?
     REQUIRED_ENV.all? { |key| ENV[key].present? }
   end
 
   def upload(filename:, content:)
-    raise ConfigurationError, "OneDrive is not configured." unless self.class.configured?
+    raise ConfigurationError, "Personal OneDrive is not configured." unless self.class.configured?
 
     token = access_token
     uri = upload_uri(filename)
@@ -38,15 +41,14 @@ class OnedriveUploader
   private
 
   def access_token
-    uri = URI.parse(
-      "https://login.microsoftonline.com/#{ENV.fetch('ONEDRIVE_TENANT_ID')}/oauth2/v2.0/token"
-    )
+    uri = token_uri
     request = Net::HTTP::Post.new(uri)
     request.set_form_data(
       "client_id" => ENV.fetch("ONEDRIVE_CLIENT_ID"),
       "client_secret" => ENV.fetch("ONEDRIVE_CLIENT_SECRET"),
-      "scope" => "https://graph.microsoft.com/.default",
-      "grant_type" => "client_credentials"
+      "grant_type" => "refresh_token",
+      "refresh_token" => ENV.fetch("ONEDRIVE_REFRESH_TOKEN"),
+      "scope" => SCOPE
     )
 
     response = perform(uri, request)
@@ -62,11 +64,15 @@ class OnedriveUploader
     raise UploadError, "Microsoft identity response was not valid JSON."
   end
 
+  def token_uri
+    tenant = ENV.fetch("ONEDRIVE_TENANT_ID", DEFAULT_TENANT).presence || DEFAULT_TENANT
+    URI.parse("https://login.microsoftonline.com/#{tenant}/oauth2/v2.0/token")
+  end
+
   def upload_uri(filename)
-    folder = ENV.fetch("ONEDRIVE_FOLDER", "SupportTickets").to_s.split("/").reject(&:blank?)
+    folder = ENV.fetch("ONEDRIVE_FOLDER", DEFAULT_FOLDER).to_s.split("/").reject(&:blank?)
     item_path = (folder + [filename]).map { |segment| escape_path(segment) }.join("/")
-    drive_id = escape_path(ENV.fetch("ONEDRIVE_DRIVE_ID"))
-    URI.parse("https://graph.microsoft.com/v1.0/drives/#{drive_id}/root:/#{item_path}:/content")
+    URI.parse("https://graph.microsoft.com/v1.0/me/drive/root:/#{item_path}:/content")
   end
 
   def perform(uri, request)
