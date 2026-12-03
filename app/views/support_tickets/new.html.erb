@@ -1,0 +1,47 @@
+<% content_for :title, t("support.title") %>
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <h1 class="h3 mb-2"><%= t("support.title") %></h1>
+    <p class="text-body-secondary mb-4"><%= t("support.intro") %></p>
+
+    <% unless @upload_configured %>
+      <div class="alert alert-warning" role="alert"><%= t("support.not_configured") %></div>
+    <% end %>
+
+    <%= render "shared/errors", object: @ticket %>
+
+    <div class="card">
+      <div class="card-body">
+        <%= form_with url: help_path, method: :post, local: true do %>
+          <%= hidden_field_tag :return_to, @return_url %>
+
+          <div class="mb-3">
+            <%= label_tag "support_ticket_summary", t("support.summary"), class: "form-label" %>
+            <%= text_area_tag "support_ticket[summary]", @ticket.summary,
+                              id: "support_ticket_summary", class: "form-control",
+                              rows: 6, maxlength: 5000, required: true %>
+          </div>
+
+          <div class="mb-4">
+            <%= label_tag "support_ticket_priority", t("support.priority"), class: "form-label" %>
+            <%= select_tag "support_ticket[priority]",
+                           options_for_select(
+                             SupportTicket::PRIORITIES.map { |priority| [t("support.priorities.#{priority.downcase}"), priority] },
+                             @ticket.priority
+                           ),
+                           id: "support_ticket_priority",
+                           class: "form-select", include_blank: t("support.priority_prompt"),
+                           required: true %>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <%= submit_tag t("support.submit"), class: "btn btn-primary",
+                           disabled: !@upload_configured %>
+            <%= link_to t("common.cancel"), @return_path, class: "btn btn-outline-secondary" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

@@ -40,6 +40,7 @@ pl:
   header:
     search: Szukaj
     search_placeholder: "Szukaj inwentarzy, przedmiotów i użytkowników"
+    help: Pomoc
     settings: Ustawienia
     language: Język
     dark_mode: "Tryb ciemny"
@@ -303,6 +304,20 @@ pl:
       unblocked: "Użytkownik został odblokowany."
       role_updated: "Rola użytkownika została zaktualizowana."
       deleted: "Użytkownik został usunięty."
+  support:
+    title: "Pomoc i wsparcie"
+    intro: "Opisz problem i wybierz priorytet. Zgłoszenie zostanie przekazane administratorom aplikacji."
+    summary: "Co się stało?"
+    priority: Priorytet
+    priority_prompt: "Wybierz priorytet"
+    priorities:
+      high: Wysoki
+      average: Średni
+      low: Niski
+    submit: "Wyślij zgłoszenie"
+    not_configured: "Wysyłanie zgłoszeń nie jest jeszcze skonfigurowane. Poproś administratora o skonfigurowanie OneDrive."
+    upload_failed: "Nie udało się przesłać zgłoszenia. Spróbuj ponownie lub skontaktuj się z administratorem."
+    created: "Zgłoszenie zostało wysłane."
   flash:
     not_authorized: "Nie masz uprawnień do wykonania tej operacji."
     inventory_created: "Inwentarz został utworzony."

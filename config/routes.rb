@@ -16,6 +16,9 @@ Rails.application.routes.draw do
   patch "preferences/language", to: "preferences#language", as: :language_preference
   patch "preferences/theme", to: "preferences#theme", as: :theme_preference
 
+  get "help", to: "support_tickets#new", as: :help
+  post "help", to: "support_tickets#create"
+
   get "admin", to: "admin/users#index", as: :admin
   namespace :admin do
     resources :users, only: %i[index destroy] do

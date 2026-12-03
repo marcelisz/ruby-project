@@ -8,3 +8,7 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+.header-action-btn {
+  height: 2.375rem;
+}

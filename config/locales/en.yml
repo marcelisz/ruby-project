@@ -38,6 +38,7 @@ en:
   header:
     search: Search
     search_placeholder: "Search inventories, items and users"
+    help: Help
     settings: Settings
     language: Language
     dark_mode: Dark mode
@@ -285,6 +286,20 @@ en:
       unblocked: "The user has been unblocked."
       role_updated: "The user's role has been updated."
       deleted: "The user has been deleted."
+  support:
+    title: "Help and support"
+    intro: "Describe the problem and choose a priority. Your request will be sent to the application administrators."
+    summary: "What happened?"
+    priority: Priority
+    priority_prompt: "Choose a priority"
+    priorities:
+      high: High
+      average: Average
+      low: Low
+    submit: "Send support request"
+    not_configured: "Support-ticket uploads are not configured yet. Ask an administrator to configure OneDrive."
+    upload_failed: "The support request could not be uploaded. Please try again or contact an administrator."
+    created: "Your support request was sent."
   flash:
     not_authorized: "You are not allowed to perform this action."
     inventory_created: "Inventory created."
